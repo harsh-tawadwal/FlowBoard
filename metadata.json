@@ -1,0 +1,6 @@
+{
+  "name": "FlowBoard",
+  "description": "Minimalist collaborative project-management workspace inspired by Linear and Trello, with real-time Kanban boards, RBAC workspaces, optimistic concurrency, and activity history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
