@@ -7,9 +7,6 @@
 FlowBoard brings projects, tasks, team collaboration, and real-time progress tracking into one workspace. Create projects, organize tasks using Kanban boards, collaborate with teammates, and monitor project progress — all from a clean, intuitive interface.
 
 Inspired by the simplicity of Linear and the flexibility of Trello, FlowBoard combines a modern user experience with a scalable backend architecture.
-
-![FlowBoard Banner](docs/screenshots/flowboard-banner.png)
-
 ---
 
 ## ✨ Key Features
