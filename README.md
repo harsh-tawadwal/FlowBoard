@@ -359,7 +359,7 @@ FlowBoard demonstrates practical software engineering concepts beyond basic CRUD
 
 Software Engineer | Full-Stack Developer
 
-- GitHub: [@harsh-tawadwal](https://github.com/harsh-tawadwal)
+- Twitter: [@harsh-tawadwal](https://x.com/tawadwal)
 - LinkedIn: [Harsh Tawadwal](https://linkedin.com/in/harsh-tawadwal)
 
 ---
