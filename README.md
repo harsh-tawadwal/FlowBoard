@@ -65,37 +65,26 @@ Inspired by the simplicity of Linear and the flexibility of Trello, FlowBoard co
 
 Get an overview of workspace activity, projects, tasks, and team progress.
 
-![FlowBoard Dashboard](docs/screenshots/dashboard.png)
+![FlowBoard Dashboard](screenshots/overview.png)
 
-### Project Management
+### Issues Management
 
-Create projects, organize work, and track progress within your workspace.
+Handle issues over the priority and deadlines listed within the projects.
 
-![FlowBoard Projects](docs/screenshots/projects.png)
+![FlowBoard Projects](screenshots/issues.png)
 
 ### Kanban Board
 
 Visualize your workflow and move tasks between different stages using drag-and-drop interactions.
 
-![FlowBoard Kanban Board](docs/screenshots/kanban-board.png)
+![FlowBoard Kanban Board](screenshots/board.png)
 
 ### Task Details & Collaboration
 
 Manage task information, assign ownership, add comments, and track activity.
 
-![FlowBoard Task Details](docs/screenshots/task-details.png)
+![FlowBoard Task Details](screenshots/team.png)
 
-### Workspace & Team Management
-
-Manage workspace members and control access through role-based permissions.
-
-![FlowBoard Workspace](docs/screenshots/workspace.png)
-
-### Real-Time Collaboration
-
-Changes made by one team member are synchronized with other connected users.
-
-![FlowBoard Real-Time Collaboration](docs/screenshots/realtime-collaboration.gif)
 
 ---
 
