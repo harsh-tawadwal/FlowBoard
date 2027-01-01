@@ -4,6 +4,7 @@ import { AppError } from '../utils/http.ts';
 import { getMemberRole, readDb } from '../db/store.ts';
 import { OrganizationRole, type PublicUser } from '../types.ts';
 import { sanitizeUser } from '../utils/http.ts';
+import { getAllowedOrigins, normalizeOrigin } from '../config/env.ts';
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
@@ -60,11 +61,7 @@ export function verifyCookieOrigin(req: Request): boolean {
         : '';
     const host = forwardedHost || req.headers.host || '';
     if (originHost === host) return true;
-    const allowed = (process.env.CLIENT_ORIGIN || '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    return allowed.includes(origin);
+    return getAllowedOrigins().includes(normalizeOrigin(origin));
   } catch {
     return false;
   }

@@ -57,7 +57,9 @@ export async function apiRequest<T>(
   retryOn401 = true
 ): Promise<T> {
   const headers = new Headers(options.headers);
-  if (!headers.has('X-Requested-With')) {
+  const isCookieAuthRoute =
+    path.includes('/auth/refresh') || path.includes('/auth/logout');
+  if (isCookieAuthRoute && !headers.has('X-Requested-With')) {
     headers.set('X-Requested-With', 'FlowBoard');
   }
   if (options.body && !headers.has('Content-Type')) {

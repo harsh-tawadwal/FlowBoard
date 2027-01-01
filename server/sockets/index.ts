@@ -2,7 +2,7 @@ import type { Server as HttpServer } from 'node:http';
 import { Server as SocketIOServer } from 'socket.io';
 import { verifyAccessToken } from '../utils/crypto.ts';
 import { isOrgMember, readDb } from '../db/store.ts';
-import { env } from '../config/env.ts';
+import { isAllowedOrigin } from '../config/env.ts';
 
 let ioInstance: SocketIOServer | null = null;
 
@@ -10,14 +10,9 @@ export function attachSocketServer(httpServer: HttpServer): SocketIOServer {
   const io = new SocketIOServer(httpServer, {
     path: '/socket.io',
     cors: {
-      origin: (origin, callback) => {
-        if (!origin || !env.IS_PRODUCTION || !env.CLIENT_ORIGIN) {
-          return callback(null, true);
-        }
-        const allowed = env.CLIENT_ORIGIN.split(',').map((s) => s.trim());
-        callback(null, allowed.includes(origin));
-      },
+      origin: (origin, callback) => callback(null, isAllowedOrigin(origin)),
       credentials: true,
+      methods: ['GET', 'POST'],
     },
   });
 

@@ -3,7 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
-import { env } from './config/env.ts';
+import { isAllowedOrigin } from './config/env.ts';
 import authRoutes from './modules/auth/routes.ts';
 import organizationRoutes from './modules/organizations/routes.ts';
 import projectRoutes from './modules/projects/routes.ts';
@@ -17,23 +17,20 @@ export function createApp() {
   app.set('trust proxy', 1);
 
   app.use(
-    helmet({
-      contentSecurityPolicy: false,
-      crossOriginEmbedderPolicy: false,
-      frameguard: false,
+    cors({
+      origin: (origin, callback) => callback(null, isAllowedOrigin(origin)),
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+      maxAge: 86400,
     })
   );
 
   app.use(
-    cors({
-      origin: (origin, callback) => {
-        if (!origin || !env.IS_PRODUCTION || !env.CLIENT_ORIGIN) {
-          return callback(null, true);
-        }
-        const allowed = env.CLIENT_ORIGIN.split(',').map((s) => s.trim());
-        callback(null, allowed.includes(origin));
-      },
-      credentials: true,
+    helmet({
+      contentSecurityPolicy: false,
+      crossOriginEmbedderPolicy: false,
+      frameguard: false,
     })
   );
 
@@ -57,6 +54,7 @@ export function createApp() {
     max: 60,
     standardHeaders: true,
     legacyHeaders: false,
+    skip: (req) => req.method === 'OPTIONS',
     message: {
       success: false,
       error: {
